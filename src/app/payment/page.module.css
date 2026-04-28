@@ -1,0 +1,100 @@
+.timerBanner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 24px;
+  background: rgba(59, 130, 246, 0.06);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.timerBar { height: 3px; background: var(--border); position: relative; }
+
+.timerFill { height: 100%; transition: width 1s linear, background 0.5s; }
+
+.timerPill {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 16px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: 20px;
+  font-size: 0.85rem; color: var(--text-secondary);
+}
+.timerCount { font-weight: 800; color: var(--accent-primary); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.timerUrgent { color: var(--danger) !important; animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+.payGrid { display: grid; grid-template-columns: 1fr 360px; gap: 32px; align-items: start; }
+.paySection { display: flex; flex-direction: column; gap: 24px; }
+.payTitle { font-size: 1.8rem; font-weight: 800; color: var(--text-primary); }
+.paySub { color: var(--text-secondary); font-size: 0.9rem; }
+
+.methodTabs { display: flex; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px; }
+.methodTab {
+  flex: 1; background: transparent; border: none; color: var(--text-muted);
+  font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 10px;
+  border-radius: 6px; cursor: pointer; transition: all var(--transition);
+}
+.methodActive { background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: #fff; }
+
+.payForm { display: flex; flex-direction: column; gap: 16px; }
+.cardRow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.secureNote { font-size: 0.78rem; color: var(--text-muted); text-align: center; padding: 8px 0; }
+.payBtn { margin-top: 4px; font-size: 1.05rem; }
+
+/* Order Card */
+.orderCard {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 28px;
+  position: sticky; top: 84px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.orderTitle { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+.orderRows { display: flex; flex-direction: column; gap: 12px; }
+.orderRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.orderKey { font-size: 0.82rem; color: var(--text-muted); }
+.orderVal { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); text-align: right; }
+.orderPnr { font-size: 1rem; font-weight: 800; color: var(--accent-primary); font-variant-numeric: tabular-nums; }
+.orderDivider { height: 1px; background: var(--border); margin: 4px 0; }
+.orderTotal { font-weight: 700; }
+.orderAmount { font-size: 1.3rem; font-weight: 800; color: var(--accent-primary); }
+
+/* Success */
+.successCard {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); padding: 48px 40px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 16px; max-width: 520px; width: 100%;
+  text-align: center; animation: fadeInScale 0.4s ease;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+.successIcon { font-size: 3.5rem; }
+.successTitle { font-size: 1.8rem; font-weight: 800; color: var(--text-primary); }
+.successSub { color: var(--text-secondary); }
+
+.ticketCard {
+  width: 100%; background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.ticketHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(99,102,241,0.1));
+  border-bottom: 1px solid var(--border);
+}
+.ticketLogo { font-weight: 800; font-size: 0.95rem; color: var(--text-primary); }
+.ticketBody { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.ticketRow { display: flex; align-items: center; justify-content: space-between; }
+.ticketKey { font-size: 0.78rem; color: var(--text-muted); }
+.ticketVal { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.ticketPnr { font-size: 1.1rem; font-weight: 800; color: var(--accent-primary); font-variant-numeric: tabular-nums; }
+.amountRow { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+.amountVal { font-size: 1.1rem; font-weight: 800; color: var(--success); }
+
+@media (max-width: 768px) {
+  .payGrid { grid-template-columns: 1fr; }
+  .orderCard { position: static; }
+  .cardRow { grid-template-columns: 1fr; }
+}

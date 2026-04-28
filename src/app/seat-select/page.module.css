@@ -1,0 +1,59 @@
+.pageGrid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+.formSection { display: flex; flex-direction: column; gap: 24px; }
+.pageHeader { display: flex; flex-direction: column; gap: 8px; }
+.backLink { font-size: 0.85rem; color: var(--text-secondary); transition: color var(--transition); width: fit-content; background: none; border: none; cursor: pointer; font-family: inherit; padding: 0; }
+
+.backLink:hover { color: var(--accent-primary); }
+.pageTitle { font-size: 1.8rem; font-weight: 800; color: var(--text-primary); }
+.pageSub { color: var(--text-secondary); font-size: 0.9rem; }
+
+.form { display: flex; flex-direction: column; gap: 20px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Summary Card */
+.summaryCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.summaryTitle { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+.summaryRows { display: flex; flex-direction: column; gap: 12px; }
+.summaryRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.summaryKey { font-size: 0.82rem; color: var(--text-muted); }
+.summaryVal { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); text-align: right; }
+.dividerLine { height: 1px; background: var(--border); margin: 4px 0; }
+.tatkalSurcharge { font-size: 0.85rem; color: var(--purple); font-weight: 600; }
+.totalRow { margin-top: 4px; }
+.totalKey { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+.totalVal { font-size: 1.2rem; font-weight: 800; color: var(--accent-primary); }
+
+.infoBox {
+  background: rgba(59,130,246,0.06);
+  border: 1px solid rgba(59,130,246,0.15);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .pageGrid { grid-template-columns: 1fr; }
+  .summaryCard { position: static; }
+  .row2 { grid-template-columns: 1fr; }
+}

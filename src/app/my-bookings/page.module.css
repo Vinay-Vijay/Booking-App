@@ -1,0 +1,73 @@
+.pageHeader { margin-bottom: 32px; }
+.pageTitle { font-size: 2rem; font-weight: 900; color: var(--text-primary); }
+.pageSub { color: var(--text-secondary); margin-top: 6px; }
+
+.statsRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+.statCard {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 20px 24px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.statValue { font-size: 1.5rem; font-weight: 800; }
+.statLabel { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+.filterRow { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.filterBtn {
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text-muted); font-family: inherit; font-size: 0.85rem;
+  font-weight: 600; padding: 8px 20px; border-radius: 20px;
+  cursor: pointer; transition: all var(--transition);
+}
+.filterBtn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+.filterActive {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  border-color: transparent; color: #fff;
+}
+
+.emptyState { text-align: center; padding: 80px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.emptyIcon { font-size: 3rem; }
+.emptyState h2 { color: var(--text-primary); }
+.emptyState p { color: var(--text-secondary); }
+
+.bookingsList { display: flex; flex-direction: column; gap: 16px; }
+.bookingCard {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.bookingCard:hover { border-color: rgba(255,255,255,0.12); box-shadow: var(--shadow-card); }
+.cancelled { opacity: 0.6; }
+
+.bookingHeader {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 12px;
+}
+.trainInfo { display: flex; flex-direction: column; gap: 6px; }
+.trainNum {
+  font-size: 0.72rem; font-weight: 700; color: var(--accent-primary);
+  background: rgba(59,130,246,0.1); padding: 2px 8px; border-radius: 4px;
+  width: fit-content;
+}
+.trainName { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+.trainRoute { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-secondary); }
+.routeArrow { color: var(--accent-primary); }
+.routeSep { color: var(--text-muted); }
+.routeDate { color: var(--text-muted); }
+
+.bookingBadges { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+
+.bookingDetails { padding: 20px 24px; }
+.detailGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.detail { display: flex; flex-direction: column; gap: 3px; }
+.detailKey { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.detailVal { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.detailPnr { font-size: 1rem; font-weight: 800; color: var(--accent-primary); font-variant-numeric: tabular-nums; }
+.detailAmount { font-size: 0.95rem; font-weight: 700; color: var(--success); }
+
+.bookingActions { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+
+@media (max-width: 768px) {
+  .statsRow { grid-template-columns: 1fr; }
+  .detailGrid { grid-template-columns: 1fr 1fr; }
+}
